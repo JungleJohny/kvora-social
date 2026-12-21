@@ -1,0 +1,33 @@
+Nie rozumiesz specyfikacji? Zapytaj. Każdy wykonawca może poprosić o wyjaśnienie zapisów. W trybie podstawowym wyślij pytanie najpóźniej cztery dni przed terminem składania ofert. Uważaj, bo odpowiedź widzą wszyscy. Podaj numer punktu, cytat i propozycję zmiany. A przed złożeniem oferty sprawdź specyfikację jeszcze raz, bo mogła się zmienić. Wzór pytania masz w opisie.
+
+<break time="3.0s" />
+
+Specyfikacja mówi: dwanaście miesięcy gwarancji. Umowa mówi: trzydzieści sześć. Zostało sześć dni. Co wybierasz? A: pytasz zamawiającego. B: wyceniasz trzydzieści sześć miesięcy. C: liczysz dwanaście. A, B czy C? Napisz w komentarzu, dlaczego.
+
+<break time="3.0s" />
+
+Zapomniałeś dokumentu? To nie zawsze koniec. Zależy, czego brakuje. Zwykle uzupełnisz oświadczenie wstępne i dokumenty na warunki, na przykład wykaz robót. Braku ceny ani treści oferty tak nie naprawisz. Dostałeś wezwanie? Liczy się termin wpisany w piśmie. A przed wysłaniem sprawdź dwa razy cenę, formularz i podpis.
+
+<break time="3.0s" />
+
+Nie masz referencji? Skorzystaj z cudzych. Prawo pozwala oprzeć się na zasobach innej firmy. Do oferty dołączasz jej zobowiązanie: co udostępnia, w jaki sposób i na jak długo. Jest haczyk. Przy doświadczeniu ta firma musi wykonać tę część prac. Druga droga to wspólna oferta, czyli konsorcjum. Zapisz, zanim odpuścisz następny przetarg.
+
+<break time="3.0s" />
+
+Konkurent wygrał o dwadzieścia osiem procent taniej. Teraz ten sam urząd ogłasza kolejny przetarg. Co wybierasz? A: schodzisz z ceną. B: trzymasz swoją. C: odpuszczasz ten urząd. A, B czy C? Napisz w komentarzu, dlaczego.
+
+<break time="3.0s" />
+
+Ile urząd chce wydać? Musi to podać, najpóźniej przed otwarciem ofert. Kwotę znajdziesz na stronie postępowania. Swojej ceny już nie zmienisz, ale zobaczysz, jakie masz szanse. Oferta ponad budżet? Urząd może dołożyć pieniądze albo unieważnić przetarg. Zapisuj te kwoty. Przydadzą się przy następnej wycenie.
+
+<break time="3.0s" />
+
+Siedem, czternaście, trzydzieści. Zapamiętaj te liczby. Mówimy o trybie podstawowym, poniżej progów unijnych. Siedem dni to minimum na ofertę przy dostawach i usługach. Czternaście dni przy robotach budowlanych. Trzydzieści dni: najdłużej tyle jesteś związany ofertą. Zamawiający może raz poprosić o przedłużenie, maksymalnie o kolejne trzydzieści. Zapisz ściągę.
+
+<break time="3.0s" />
+
+Tysiąc pięćset złotych kary za każdy dzień. Umowa jest warta trzysta tysięcy. Co wybierasz? A: startujesz i doliczasz ryzyko. B: wnioskujesz o zmianę. C: odpuszczasz. A, B czy C? Napisz w komentarzu, dlaczego.
+
+<break time="3.0s" />
+
+Przegrałeś przetarg? Masz pięć dni na odwołanie. Tyle jest poniżej progów unijnych, gdy wynik przyszedł elektronicznie. Od progów unijnych masz dziesięć dni. Pierwszego dnia przeczytaj uzasadnienie i punktację. Drugiego poproś o wgląd w ofertę zwycięzcy. Trzeciego policz, czy błąd zmienia wynik, bo odwołanie kosztuje. Wyślij to komuś, kto właśnie przegrał.
