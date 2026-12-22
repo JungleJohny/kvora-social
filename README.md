@@ -10,6 +10,7 @@
 | [linkedin-pdf](linkedin-pdf) | te same karuzele w PDF na LinkedIn |
 | [glosowania](glosowania) | 6 grafik do głosowań, osobno na każdy kanał |
 | [post-startowy](post-startowy) | karuzela, PDF i film na start |
+| [porownania/posty](porownania/posty) | 40 grafik porównujących Kvorę z innymi narzędziami |
 | [teksty](teksty) | teksty postów i teksty dla lektora |
 
 Numer w nazwie pliku to temat, a nie aktualna data publikacji. Terminy są w kalendarzu Metricool.
