@@ -1,0 +1,13 @@
+Wszystkie materiały poniżej są oznaczone przez źródła jako CC0 1.0 (użycie komercyjne dozwolone, bez podawania autora).
+
+MUZYKA (FreePD.com, pobrana z github.com/SoundSafari/CC0-1.0-Music)
+Rolka 1 i 6: Take the Sting Out - Jazz Fi
+Rolka 2 i 5: Advertime
+Rolka 3: Funkeriffic
+Rolka 4: Groovin
+
+DŹWIĘKI
+Kenney.nl: RPG Audio, Casino Audio, Impact Sounds, UI Audio (z github.com/ETdoFresh/kenney.nl)
+UI SFX, zestaw organic (github.com/romainsimon/uisfx)
+Freesound: 184465 neizvestnost "clock", 160869 pacmangamer "typewriter keyboard tapping" (z repozytorium SoundSafari)
+Świst przejazdu i pisanie długopisem: zrobione od zera na potrzeby rolek

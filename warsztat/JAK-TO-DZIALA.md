@@ -1,0 +1,41 @@
+# Warsztat rolek Kvory
+
+Rolki 1080×1920, 13–24 s, rysowane w przeglądarce klatka po klatce, z lektorem, muzyką i dźwiękami.
+
+## Pliki
+
+| Plik | Co robi |
+|---|---|
+| `re2/kit.js`, `re2/lib.js` | rysowanie: postacie (`h` wykonawca w kasku, `u` urzędnik, `r` i `b` konkurenci, robot Kvory), tła, rekwizyty |
+| `re2/sc.js` | około 45 scenek: `K.nazwa=(t,d,p,q)`; t = czas w scenie, d = długość, p = ustawienia, q = zdania lektora z czasami |
+| `re2/spec.js` | scenariusze: id rolki → lista scen `[scenka, [numery zdań], {ustawienia}]` |
+| `re2/fr_sty.json`, `re2/fr_kr.json` | zdania lektora: id → `[plik, początek, koniec, tekst]` |
+| `re2/czas.py` | przycina pauzy, układa zdania w kolejności ze scenariusza, zapisuje `os.json` i `os.js` |
+| `re2/film.py` | `sheet plik.jpg id…` podgląd, `cues` dźwięki do scen, `film id…` nagranie do `v/id.mp4` |
+| `re2/mix.py` | `mix.py id…` miks do `wav/id.wav` |
+| `re2/sprawdz_mowe.py` | porównuje mowę w miksie z tekstem (potrzebuje modelu sherpa-onnx-whisper-small w `reels/`) |
+| `sty/`, `reels/`, `hist/` | nagrania lektora, biblioteka dźwięków CC0, czcionki |
+
+## Nowa rolka krok po kroku
+
+1. Potrzebne: ffmpeg, playwright z Chrome, librosa, scipy, soundfile, pyloudnorm, opencv, czcionka Noto Color Emoji. Ścieżkę do Chrome sprawdź w `film.py`.
+2. Nowe nagranie: rozpoznaj mowę, dopisz zdania z czasami do pliku `fr_*.json` (nowy plik mp3 dopisz do `SRC` w `czas.py` i `mix.py`). Bez nowego nagrania: użyj istniejących zdań, także z różnych rolek (`'s02:3'`).
+3. Dopisz rolkę do `spec.js`. Pierwsza scena ma tytuł `h:['linia','*linia ozdobna']`.
+4. `python3 czas.py`, `python3 film.py cues`, `python3 film.py sheet podglad.jpg id`, obejrzyj podgląd i popraw nakładające się napisy.
+5. `python3 mix.py id`, `python3 film.py film id`, połącz: `ffmpeg -i v/id.mp4 -i wav/id.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest ../../rolki/nowe/MM-DD-GG-id.mp4`.
+
+## Zasady, które działają
+
+- Pierwsza klatka: człowiek z konkretnym problemem albo kwota. Coś rusza się od zerowej sekundy.
+- Najmocniejsze zdanie na początku, pauzy wycięte, 13–24 s, krótka końcówka przechodząca w początek.
+- Jedna rolka = jedna historia. Lekcja o przetargach dopiero po niej.
+- Opis kończy się pytaniem albo „wyślij to komuś, kto…”.
+- Kvora to „Twój prywatny asystent AI do przetargów”.
+
+## Zasady prawne
+
+- Plan darmowy: „plan za 0 zł, 3 analizy w miesiącu”, nie samo „za darmo”. Projekty ofert są tylko w płatnych planach.
+- Porównania z innymi: tylko sprawdzone ceny, data sprawdzenia na ekranie i w opisie, zawsze podaj też, co mają lepszego.
+- W opisie „🎙️ Lektor: głos AI”, na TikToku i Instagramie oznaczenie AI, na TikToku także własnej marki.
+- Dane i historie tylko ze źródeł. Zmyślone przykłady podpisuj „przykład”.
+- Muzyka i dźwięki tylko CC0 (lista w `reels/fin/`).

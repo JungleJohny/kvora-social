@@ -2,9 +2,11 @@
 
 | Folder | Co w nim jest |
 |---|---|
+| [rolki/nowe](rolki/nowe) | rolki w nowym, ilustrowanym stylu, które idą do publikacji; nazwa pliku to data i godzina |
+| [warsztat](warsztat) | programy, nagrania i instrukcja do robienia kolejnych rolek |
 | [rolki/hooki](rolki/hooki) | 6 rolek z ciekawostką na początku |
 | [rolki/shorty](rolki/shorty) | 18 krótkich filmów edukacyjnych i z wyborem A, B, C |
-| [rolki/styczen](rolki/styczen) | 36 rolek na styczeń, nazwa pliku to data i godzina publikacji |
+| [rolki/styczen](rolki/styczen) | poprzednie wersje rolek na styczeń |
 | [rolki/sprzedazowe](rolki/sprzedazowe) | 6 rolek o Kvorze |
 | [karuzele](karuzele) | 12 karuzel po 7 grafik (Facebook, Instagram, TikTok) |
 | [linkedin-pdf](linkedin-pdf) | te same karuzele w PDF na LinkedIn |
