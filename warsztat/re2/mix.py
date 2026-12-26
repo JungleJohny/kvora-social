@@ -17,8 +17,9 @@ def buzz():
     m=int(.3*SR);q=np.arange(m)/SR;y=np.sign(np.sin(2*np.pi*165*q))*.4+np.sin(2*np.pi*165*q);y=sosfilt(butter(2,900,fs=SR,output='sos'),y)*np.minimum(1,np.minimum(q/.01,(m/SR-q)/.03));return y/abs(y).max()
 MP={'big':('place',-6),'tag':('pop',-7),'stamp':('stamp',-3),'hit':('thud',-3),'cut':('whoosh',-11),'paper':('card1',-6),'row':('pencil1',-8),'bad':('marker',-7),'fly':('slide',-15),'pop':('pop',-8),'chime':('chime',-10),'slide':('slide',-12)}
 TR=['Patron Saint of Heists','Limit 70','A Good Bass for Gambling','Driving Concern','Backbeat','Take the Sting Out - Jazz Fi','Beat One','Downtown Boogie','Busybody','Motions','Lucky Break','Funky Energy Loop','Groovin','Advertime','Funshine','Be Chillin']
+MU={'w1':'Funky Energy Loop','w2':'Funshine','w3':'Downtown Boogie','o1':'Backbeat','o2':'Patron Saint of Heists','o3':'Groovin'}
 AMB={'ship':('water',-31),'rocket':('jet',-33),'site':('city',-34),'race':('wind',-34),'stock':('hum',-36),'airport':('jet',-36),'train':('wind',-32)}
-os.makedirs(S0+'/wav',exist_ok=True);MC={}
+MZ=float(os.environ.get('MZ','-24'));os.makedirs(S0+'/wav',exist_ok=True);MC={}
 for ix,o in enumerate(EX):
     i=o['id']
     if only and i not in only:continue
@@ -59,13 +60,15 @@ for ix,o in enumerate(EX):
     for f,a,b,t in o['cl']:
         y=vx(f);x=y[int(max(0,a)*SR):int(b*SR)].copy();q=int(.012*SR);x[:q]*=np.linspace(0,1,q);x[-q*2:]*=np.linspace(1,0,q*2);x=nv(voice(x));a0=int(t*SR);x=x[:n-a0];v[a0:a0+len(x)]+=x
     v=sosfilt(butter(2,75,'high',fs=SR,output='sos'),v);e=np.sqrt(np.maximum(sosfiltfilt(butter(1,12,fs=SR,output='sos'),v**2),1e-10));th=np.percentile(e[e>.01],55);v*=np.where(e>th,(th/e)**.45,1);v=norm(v,-16.5)
-    nm=TR[ix*7%len(TR)]
+    nm=MU.get(i) or TR[ix*7%len(TR)]
     if nm not in MC:
         m,_=librosa.load(f'snd/cc0/freepd.com/{nm}.mp3',sr=SR,mono=False,duration=42);m=np.stack([m,m]) if m.ndim==1 else m;y22=librosa.resample(m.mean(0),orig_sr=SR,target_sr=22050);on=librosa.onset.onset_detect(y=y22,sr=22050,units='time',backtrack=True);MC[nm]=m[:,int((on[0] if len(on) and on[0]<3.5 else 0)*SR):].T.astype(float)
     m=MC[nm][:n].copy()
     if len(m)<n:m=np.concatenate([MC[nm]]*(n//len(MC[nm])+2))[:n].copy()
-    m=norm(m,-29.5);env=np.sqrt(np.maximum(sosfiltfilt(butter(1,2.5,fs=SR,output='sos'),v**2),1e-12));sp=np.clip(env/np.percentile(env[env>.01],40),0,1);m*=(db(4)*(1-sp)+sp)[:,None];m-=.4*sosfiltfilt(butter(1,[900,4000],'band',fs=SR,output='sos'),m,axis=0)
+    # muzyka: wyrównana głośność, wyraźna pod lektorem, mocniejsza w pauzach
+    g=np.sqrt(np.maximum(sosfiltfilt(butter(1,.8,fs=SR,output='sos'),(m**2).mean(1)),1e-8));m*=np.clip((np.median(g)/g)**.7,.4,4)[:,None]
+    m=norm(m,MZ);env=np.sqrt(np.maximum(sosfiltfilt(butter(1,2.5,fs=SR,output='sos'),v**2),1e-12));sp=np.clip(env/np.percentile(env[env>.01],40),0,1);m*=(db(4.5)*(1-sp)+sp)[:,None];m-=.3*sosfiltfilt(butter(1,[1100,3500],'band',fs=SR,output='sos'),m,axis=0)
     for a,b in quiet:m[int(a*SR):int(b*SR)]*=.25
     f=int(.45*SR);m[-f:]*=np.linspace(1,.15,f)[:,None]
     x=v[:,None]+m+s[:n]+A[:,None]*db(-3);x=norm(x,-14.5);x=np.tanh(x/.89)*.89 if abs(x).max()>.89 else x
-    sf.write(f'{S0}/wav/{i}.wav',x,SR,subtype='PCM_16');print(i,round(n/SR,1),nm,'gł',round(lufs(v[:,None].repeat(2,1)),1),'ef',round(lufs(s[:n]),1),'szczyt',round(abs(x).max(),2),flush=True)
+    sf.write(f'{S0}/wav/{i}.wav',x,SR,subtype='PCM_16');print(i,round(n/SR,1),nm,'gł',round(lufs(v[:,None].repeat(2,1)),1),'muz',round(lufs(m),1),'ef',round(lufs(s[:n]),1),'szczyt',round(abs(x).max(),2),flush=True)

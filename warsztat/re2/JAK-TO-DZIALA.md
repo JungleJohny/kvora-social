@@ -1,6 +1,6 @@
 # Warsztat rolek Kvory
 
-Rolki 1080×1920, 13–24 s, rysowane w przeglądarce klatka po klatce, z lektorem, muzyką i dźwiękami.
+Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lektorem, muzyką i dźwiękami.
 
 ## Pliki
 
@@ -32,12 +32,13 @@ Rolki 1080×1920, 13–24 s, rysowane w przeglądarce klatka po klatce, z lektor
 - Nazwy zwycięzców tylko spółek. Przy jednoosobowych firmach i spółkach cywilnych sama cena i liczba ofert.
 - Nigdy nie sugeruj, że zwycięzca korzysta z Kvory.
 - Otwarte przetargi: strony kvora.pl/przetargi/<branża> i /przetargi/<województwo>/<branża>. Na ekranie i w opisie „stan na …”, w opisie „termin sprawdź u zamawiającego”. Rolka wychodzi co najmniej 5 dni przed najbliższym terminem.
-- Teksty lektora do serii: `teksty/lektor-wykonawcy.txt` (12 scenariuszy i 20 krótkich zdań do składania odcinków).
+- Teksty lektora do serii: `teksty/lektor-wykonawcy.txt` (12 scenariuszy po około 25 s, razem do 4500 znaków).
 
 ## Zasady, które działają
 
+- Długość: około 25 s (życzenie Jana z 26.12.2026). Muzyka ma być słyszalna: `mix.py` daje ją około 9–10 dB pod lektorem (`MZ=-24`), utwory CC0 z freepd.com.
 - Pierwsza klatka: człowiek z konkretnym problemem albo kwota. Coś rusza się od zerowej sekundy.
-- Najmocniejsze zdanie na początku, pauzy wycięte, 13–24 s, krótka końcówka przechodząca w początek.
+- Najmocniejsze zdanie na początku, pauzy wycięte, około 25 s, krótka końcówka przechodząca w początek.
 - Jedna rolka = jedna historia. Lekcja o przetargach dopiero po niej.
 - Opis kończy się pytaniem albo „wyślij to komuś, kto…”.
 - Kvora to „Twój prywatny asystent AI do przetargów”.
