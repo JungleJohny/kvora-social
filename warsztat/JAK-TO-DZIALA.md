@@ -24,6 +24,16 @@ Rolki 1080×1920, 13–24 s, rysowane w przeglądarce klatka po klatce, z lektor
 4. `python3 czas.py`, `python3 film.py cues`, `python3 film.py sheet podglad.jpg id`, obejrzyj podgląd i popraw nakładające się napisy.
 5. `python3 mix.py id`, `python3 film.py film id`, połącz: `ffmpeg -i v/id.mp4 -i wav/id.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest ../../rolki/nowe/MM-DD-GG-id.mp4`.
 
+## Seria z prawdziwymi danymi („Kto wygrał”, „Otwarte teraz”)
+
+- Scenki: `wynik` (jeden wynik: `e` emoji, `t` nazwa, `z` zamawiający, `n` i `o` liczba ofert, `lo` wygrana, `hi` najdroższa, `r` podpis różnicy, `s` źródło), `oglo` (jedno otwarte ogłoszenie, `d` termin), `karty` (3–5 kart `[emoji, tytuł, podpis, cena albo termin]`, `nr:1` numeruje, `gr:1` zielone ceny). `mn` w ustawieniach sceny = najkrótszy czas trwania.
+- Przykłady w `spec.js`: `w1`, `w2`, `w3` (wyniki), `o1`, `o2`, `o3` (otwarte).
+- Wyniki: Biuletyn Zamówień Publicznych, ogłoszenia o wyniku, pola 6.1, 6.2, 6.3, 6.4, 7.3.1, 8.2. Odczytaj dwa razy, numery ogłoszeń podaj w opisie.
+- Nazwy zwycięzców tylko spółek. Przy jednoosobowych firmach i spółkach cywilnych sama cena i liczba ofert.
+- Nigdy nie sugeruj, że zwycięzca korzysta z Kvory.
+- Otwarte przetargi: strony kvora.pl/przetargi/<branża> i /przetargi/<województwo>/<branża>. Na ekranie i w opisie „stan na …”, w opisie „termin sprawdź u zamawiającego”. Rolka wychodzi co najmniej 5 dni przed najbliższym terminem.
+- Teksty lektora do serii: `teksty/lektor-wykonawcy.txt` (12 scenariuszy i 20 krótkich zdań do składania odcinków).
+
 ## Zasady, które działają
 
 - Pierwsza klatka: człowiek z konkretnym problemem albo kwota. Coś rusza się od zerowej sekundy.
