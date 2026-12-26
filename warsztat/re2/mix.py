@@ -1,7 +1,7 @@
 import os,sys;S0=os.getcwd();os.chdir('../reels');exec(open('snd2.py').read());import json,glob
 src=open('../hist/mix.py').read();exec("from scipy.signal import butter,sosfiltfilt,sosfilt\n"+src[src.index('r2=np.random'):src.index("AMB={")])
 EX=json.load(open(S0+'/os.json'));CU={c['id']:c for c in json.load(open(S0+'/cues.json'))}
-SRC={'n1':'../sty/n1.mp3','n2':'../sty/n2.mp3','n3':'../sty/n3.mp3','n5':'../sty/n5.mp3','vo':'vo/v.mp3','vo1':'vo1/v.mp3','vo2':'vo2/v.mp3','v':'v.mp3'}
+SRC={'n1':'../sty/n1.mp3','n2':'../sty/n2.mp3','n3':'../sty/n3.mp3','n5':'../sty/n5.mp3','n6':'../sty/n6.mp3','vo':'vo/v.mp3','vo1':'vo1/v.mp3','vo2':'vo2/v.mp3','v':'v.mp3'}
 only=sys.argv[1:];VX={}
 def vx(f):
     if f not in VX:VX[f]=librosa.load(SRC[f],sr=SR)[0]
@@ -60,7 +60,7 @@ for ix,o in enumerate(EX):
     for f,a,b,t in o['cl']:
         y=vx(f);x=y[int(max(0,a)*SR):int(b*SR)].copy();q=int(.012*SR);x[:q]*=np.linspace(0,1,q);x[-q*2:]*=np.linspace(1,0,q*2);x=nv(voice(x));a0=int(t*SR);x=x[:n-a0];v[a0:a0+len(x)]+=x
     v=sosfilt(butter(2,75,'high',fs=SR,output='sos'),v);e=np.sqrt(np.maximum(sosfiltfilt(butter(1,12,fs=SR,output='sos'),v**2),1e-10));th=np.percentile(e[e>.01],55);v*=np.where(e>th,(th/e)**.45,1);v=norm(v,-16.5)
-    nm=MU.get(i) or TR[ix*7%len(TR)]
+    nm=MU.get(i) or (TR[int(i[1:])*5%len(TR)] if i[0]=='m' else TR[ix*7%len(TR)])
     if nm not in MC:
         m,_=librosa.load(f'snd/cc0/freepd.com/{nm}.mp3',sr=SR,mono=False,duration=42);m=np.stack([m,m]) if m.ndim==1 else m;y22=librosa.resample(m.mean(0),orig_sr=SR,target_sr=22050);on=librosa.onset.onset_detect(y=y22,sr=22050,units='time',backtrack=True);MC[nm]=m[:,int((on[0] if len(on) and on[0]<3.5 else 0)*SR):].T.astype(float)
     m=MC[nm][:n].copy()
