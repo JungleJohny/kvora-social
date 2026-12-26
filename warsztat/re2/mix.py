@@ -1,7 +1,7 @@
 import os,sys;S0=os.getcwd();os.chdir('../reels');exec(open('snd2.py').read());import json,glob
 src=open('../hist/mix.py').read();exec("from scipy.signal import butter,sosfiltfilt,sosfilt\n"+src[src.index('r2=np.random'):src.index("AMB={")])
 EX=json.load(open(S0+'/os.json'));CU={c['id']:c for c in json.load(open(S0+'/cues.json'))}
-SRC={'n1':'../sty/n1.mp3','n2':'../sty/n2.mp3','n3':'../sty/n3.mp3','vo':'vo/v.mp3','vo1':'vo1/v.mp3','vo2':'vo2/v.mp3','v':'v.mp3'}
+SRC={'n1':'../sty/n1.mp3','n2':'../sty/n2.mp3','n3':'../sty/n3.mp3','n5':'../sty/n5.mp3','vo':'vo/v.mp3','vo1':'vo1/v.mp3','vo2':'vo2/v.mp3','v':'v.mp3'}
 only=sys.argv[1:];VX={}
 def vx(f):
     if f not in VX:VX[f]=librosa.load(SRC[f],sr=SR)[0]
@@ -17,7 +17,7 @@ def buzz():
     m=int(.3*SR);q=np.arange(m)/SR;y=np.sign(np.sin(2*np.pi*165*q))*.4+np.sin(2*np.pi*165*q);y=sosfilt(butter(2,900,fs=SR,output='sos'),y)*np.minimum(1,np.minimum(q/.01,(m/SR-q)/.03));return y/abs(y).max()
 MP={'big':('place',-6),'tag':('pop',-7),'stamp':('stamp',-3),'hit':('thud',-3),'cut':('whoosh',-11),'paper':('card1',-6),'row':('pencil1',-8),'bad':('marker',-7),'fly':('slide',-15),'pop':('pop',-8),'chime':('chime',-10),'slide':('slide',-12)}
 TR=['Patron Saint of Heists','Limit 70','A Good Bass for Gambling','Driving Concern','Backbeat','Take the Sting Out - Jazz Fi','Beat One','Downtown Boogie','Busybody','Motions','Lucky Break','Funky Energy Loop','Groovin','Advertime','Funshine','Be Chillin']
-MU={'w1':'Funky Energy Loop','w2':'Funshine','w3':'Downtown Boogie','o1':'Backbeat','o2':'Patron Saint of Heists','o3':'Groovin'}
+MU={'w1':'Funky Energy Loop','w2':'Funshine','w3':'Downtown Boogie','o1':'Backbeat','o2':'Patron Saint of Heists','o3':'Groovin','n01':'Driving Concern','n02':'Be Chillin','n03':'Limit 70','n04':'Funshine','n05':'Patron Saint of Heists','n06':'Motions','n07':'Beat One','n08':'A Good Bass for Gambling','n09':'Funky Energy Loop','n10':'Busybody','n11':'Backbeat','n12':'Advertime'}
 AMB={'ship':('water',-31),'rocket':('jet',-33),'site':('city',-34),'race':('wind',-34),'stock':('hum',-36),'airport':('jet',-36),'train':('wind',-32)}
 MZ=float(os.environ.get('MZ','-24'));os.makedirs(S0+'/wav',exist_ok=True);MC={}
 for ix,o in enumerate(EX):

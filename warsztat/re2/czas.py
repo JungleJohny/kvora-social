@@ -1,10 +1,10 @@
 # układa wypowiedzi: przycina pauzy, liczy czasy scen i napisów
 import json,subprocess,re,numpy as np,librosa,os
-SR=16000;FR={**json.load(open('fr_sty.json')),**json.load(open('fr_kr.json'))}
+SR=16000;FR={**json.load(open('fr_sty.json')),**json.load(open('fr_kr.json')),**json.load(open('fr_n5.json'))}
 for i,j,x in[('k01',5,'1900'),('k01',6,'zł netto. Kvora:'),('k11',2,'Baza w Biznes Polska:'),('k11',3,'1900 zł za rok.')]:FR[i][j][3]=x
 SP=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require("./spec.js")))']))
-SRC={'n1':'../sty/n1.mp3','n2':'../sty/n2.mp3','n3':'../sty/n3.mp3','vo':'../reels/vo/v.mp3','vo1':'../reels/vo1/v.mp3','vo2':'../reels/vo2/v.mp3','v':'../reels/v.mp3'}
-Y={};EN={}
+SRC={'n1':'../sty/n1.mp3','n2':'../sty/n2.mp3','n3':'../sty/n3.mp3','n5':'../sty/n5.mp3','vo':'../reels/vo/v.mp3','vo1':'../reels/vo1/v.mp3','vo2':'../reels/vo2/v.mp3','v':'../reels/v.mp3'}
+GP={'n3':.3};Y={};EN={}
 def en(s):
     if s not in EN:
         y,_=librosa.load(SRC[s],sr=SR);h=160;n=len(y)//h;e=np.sqrt((y[:n*h].reshape(n,h)**2).mean(1));EN[s]=e/np.percentile(e,95)
@@ -34,7 +34,7 @@ for id_,sc in SP.items():
         a0=0 if n==0 else t;q=[];t=a0+(.05 if n==0 else .06)
         for x in ph:
             i,j=(x.split(':')+[None])[:2] if isinstance(x,str) else (id_,x);s,a,b,tx=FR[i][int(j)]
-            a1,b1=edge(s,a,b);L=b1-a1;clips.append([s,round(a1,3),round(b1,3),round(t,3)]);q.append(dict(a=round(t-a0,3),b=round(t-a0+L,3),s=tx));cap.append([round(t,3),round(t+L,3),dig(tx)]);t+=L+.05
+            a1,b1=edge(s,a,b);L=b1-a1;clips.append([s,round(a1,3),round(b1,3),round(t,3)]);q.append(dict(a=round(t-a0,3),b=round(t-a0+L,3),s=tx));cap.append([round(t,3),round(t+L,3),dig(tx)]);t+=L+GP.get(id_[0]+str(len(id_)),.05)
         mn=1.7 if not ph else .85
         if k=='end':t=max(t+.35,a0+1.7)
         elif n==len(sc)-1:t+=.45
