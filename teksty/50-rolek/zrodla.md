@@ -31,3 +31,7 @@
 
 Przed filmowaniem odczytać jeszcze raz: m07-m13, m20, m21, m23, m24, m26 (pozostałe sprawdzone dwa razy 26.12.2026).
 Nie podawać nazwisk ani nazw jednoosobowych firm.
+
+## Montaż (wersja na 9900 znaków)
+
+Nagrywane są tylko historie. Końcówki o Kvorze (lista `K` w `teksty.py`) bierzemy z nagrania `sty/n5.mp3`, ten sam głos: Patryk. Rolka = historia + końcówka, około 21–27 s, pauzami wyrównać do około 25 s.
