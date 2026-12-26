@@ -38,7 +38,7 @@ for id_,sc in SP.items():
         mn=1.7 if not ph else .85
         if k=='end':t=max(t+.35,a0+1.7)
         elif n==len(sc)-1:t+=.45
-        t=max(t,a0+mn);p=dict(p)
+        t=max(t,a0+mn,a0+p.get('mn',0));p=dict(p)
         if n==len(sc)-1 and k=='bot':p['last']=1
         S.append(dict(k=k,p=p,a=round(a0,3),d=round(t-a0,3),q=q))
     O.append(dict(id=id_,dur=round(t*30)/30,s=S,cap=cap,cl=clips))
