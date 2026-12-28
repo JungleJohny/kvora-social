@@ -8,8 +8,9 @@ Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lekt
 |---|---|
 | `re2/kit.js`, `re2/lib.js` | rysowanie: postacie (`h` wykonawca w kasku, `u` urzędnik, `r` i `b` konkurenci, robot Kvory), tła, rekwizyty |
 | `re2/sc.js` | około 45 scenek: `K.nazwa=(t,d,p,q)`; t = czas w scenie, d = długość, p = ustawienia, q = zdania lektora z czasami |
-| `re2/sc2.js` | scenki historii: `okna`, `wir`, `lustro`, `samolot`, `okret`, `promo`, `mysliwiec` (użyte w składankach `z3`–`z5`) |
+| `re2/sc2.js` | scenki historii: `okna`, `wir`, `lustro`, `samolot`, `okret`, `promo`, `mysliwiec`, `przelew`, `menu`, `arkusz`, `kladka`, `alarm`, `stadion` (rolki `z3`–`z5`, `b01`–`b05`) |
 | `re2/spec.js` | scenariusze: id rolki → lista scen `[scenka, [numery zdań], {ustawienia}]` |
+| `re2/fr_n7.json` | 5 historii z `sty/n7.mp3` (Patryk, 28.12.2026): `b01`–`b05` |
 | `re2/fr_n4.json` | 12 historii z `hist/n4.mp3` jako jedna lista `h`, użycie `'h:55'` (numer = segment w `hist/n4.json`) |
 | `re2/fr_sty.json`, `re2/fr_kr.json` | zdania lektora: id → `[plik, początek, koniec, tekst]` |
 | `re2/czas.py` | przycina pauzy, układa zdania w kolejności ze scenariusza, zapisuje `os.json` i `os.js` |
