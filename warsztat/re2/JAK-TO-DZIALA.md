@@ -8,7 +8,9 @@ Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lekt
 |---|---|
 | `re2/kit.js`, `re2/lib.js` | rysowanie: postacie (`h` wykonawca w kasku, `u` urzędnik, `r` i `b` konkurenci, robot Kvory), tła, rekwizyty |
 | `re2/sc.js` | około 45 scenek: `K.nazwa=(t,d,p,q)`; t = czas w scenie, d = długość, p = ustawienia, q = zdania lektora z czasami |
+| `re2/sc2.js` | scenki historii: `okna`, `wir`, `lustro`, `samolot`, `okret`, `promo`, `mysliwiec` (użyte w składankach `z3`–`z5`) |
 | `re2/spec.js` | scenariusze: id rolki → lista scen `[scenka, [numery zdań], {ustawienia}]` |
+| `re2/fr_n4.json` | 12 historii z `hist/n4.mp3` jako jedna lista `h`, użycie `'h:55'` (numer = segment w `hist/n4.json`) |
 | `re2/fr_sty.json`, `re2/fr_kr.json` | zdania lektora: id → `[plik, początek, koniec, tekst]` |
 | `re2/czas.py` | przycina pauzy, układa zdania w kolejności ze scenariusza, zapisuje `os.json` i `os.js` |
 | `re2/film.py` | `sheet plik.jpg id…` podgląd, `cues` dźwięki do scen, `film id…` nagranie do `v/id.mp4` |
@@ -50,12 +52,3 @@ Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lekt
 - W opisie „🎙️ Lektor: głos AI”, na TikToku i Instagramie oznaczenie AI, na TikToku także własnej marki.
 - Dane i historie tylko ze źródeł. Zmyślone przykłady podpisuj „przykład”.
 - Muzyka i dźwięki tylko CC0 (lista w `reels/fin/`).
-
-## Seria 50 historii (m01–m50, od 26.12.2026 do 13.02.2027)
-
-- Dwa głosy: Dawid (`sty/n6.mp3`) opowiada historię, Patryk (`sty/n5.mp3`) mówi na końcu jako asystent Kvora (scena `mowi`).
-- Opis rolek: `spec50.js` (historie `S`, końcówki `C`). Podział zdań: `fr_n6.py` robi `fr_n6.json`.
-- `czas.py` sam dobiera pauzy, żeby rolka m.. miała około 25 s, i zamienia liczby w napisach na cyfry (lista `N6`).
-- Opisy, tytuły, kolejność i daty: `teksty/50-rolek/opisy.py` i `plan50.json`. Źródła liczb: `teksty/50-rolek/zrodla.md`.
-- Pierwszy kadr nie może być pusty: w scenach `czat` i `pliki` pierwszy element ma `st:[-1,...]`.
-- W kalendarzu do 31.01 są 4 rolki dziennie, od 1.02 do 13.02 jedna o 17:00.

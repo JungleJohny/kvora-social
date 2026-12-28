@@ -1,7 +1,7 @@
 import sys,base64,subprocess,os,json,time
 from playwright.sync_api import sync_playwright
 h=open('../reels/pc.html').read();h=h[:h.index('<script src=reels.js>')]
-h+=''.join(f'<script src={x}></script>' for x in['kit.js','lib.js','sc.js','os.js','eng.js'])
+h+=''.join(f'<script src={x}></script>' for x in['kit.js','lib.js','sc.js','sc2.js','os.js','eng.js'])
 pf=f'p{os.getpid()}.html';open(pf,'w').write(h);M=sys.argv[1];A=sys.argv[2:]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files']);g=b.new_page();g.on('pageerror',lambda e:print('ERR',str(e)[:500]));g.goto('file://'+os.path.abspath(pf));I=g.evaluate('go()');ix={x['id']:k for k,x in enumerate(I)}
@@ -11,7 +11,7 @@ with sync_playwright() as p:
         if M=='one':
             for j,x in enumerate(g.evaluate('a=>fr(a[0],a[1])',[ix[A[0]],[float(z) for z in A[1:]]])):open(f'o{j}.jpg','wb').write(base64.b64decode(x))
         else:
-            out=A[0];rows=[];n=8;w=236
+            out=A[0];rows=[];n=int(os.environ.get("N","8"));w=236
             for i in A[1:]:
                 r=I[ix[i]];ts=[.05]+[a+min(d*.72,d-.12) for _,a,d in r['s']];
                 if len(ts)<n:ts=ts+[r['s'][q%len(r['s'])][1]+r['s'][q%len(r['s'])][2]*(.35 if q<len(r['s']) else .55) for q in range(n-len(ts))]
