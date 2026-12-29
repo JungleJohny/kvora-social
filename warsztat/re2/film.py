@@ -1,7 +1,7 @@
 import sys,base64,subprocess,os,json,time
 from playwright.sync_api import sync_playwright
 h=open('../reels/pc.html').read();h=h[:h.index('<script src=reels.js>')]
-h+=''.join(f'<script src={x}></script>' for x in['kit.js','lib.js','sc.js','sc2.js','os.js','eng.js'])
+h+=''.join(f'<script src={x}></script>' for x in['kit.js','lib.js','sc.js','sc2.js','sc3.js',os.environ.get('OSJ','os')+'.js','eng.js'])
 pf=f'p{os.getpid()}.html';open(pf,'w').write(h);M=sys.argv[1];A=sys.argv[2:]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files']);g=b.new_page();g.on('pageerror',lambda e:print('ERR',str(e)[:500]));g.goto('file://'+os.path.abspath(pf));I=g.evaluate('go()');ix={x['id']:k for k,x in enumerate(I)}
@@ -18,7 +18,7 @@ with sync_playwright() as p:
                 t0=time.time();im=[cv2.resize(dec(x),(w,round(w*16/9)),interpolation=cv2.INTER_AREA) for x in g.evaluate('a=>fr(a[0],a[1])',[ix[i],ts[:n]])]
                 cv2.putText(im[0],i,(6,410),0,.8,(0,255,255),2);rows.append(np.hstack(im))
             cv2.imwrite(out,np.vstack(rows),[1,84])
-    elif M=='cues':json.dump([g.evaluate('k=>cues(k)',k) for k in range(len(I))],open('cues.json','w'))
+    elif M=='cues':json.dump([g.evaluate('k=>cues(k)',k) for k in range(len(I))],open(os.environ.get('CUJ','cues')+'.json','w'))
     else:
         os.makedirs('v',exist_ok=True)
         for i in A:

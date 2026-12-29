@@ -53,3 +53,10 @@ Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lekt
 - W opisie „🎙️ Lektor: głos AI”, na TikToku i Instagramie oznaczenie AI, na TikToku także własnej marki.
 - Dane i historie tylko ze źródeł. Zmyślone przykłady podpisuj „przykład”.
 - Muzyka i dźwięki tylko CC0 (lista w `reels/fin/`).
+
+## Wezwanie „napisz kvora” (przygotowane 29.12.2026)
+
+- Scenka `cta` w `re2/sc3.js`: plansza „Bezpłatny dostęp do wyszukiwarki przetargów”, pole komentarza, odpowiedź Kvory. Tekst lektora: `teksty/lektor-napisz-kvora.txt`.
+- `re2/cta_plan.json`: rolka → wariant tekstu `v`, numer sceny `i`, przed którą wchodzi wezwanie (tuż przed zdaniem o Kvorze albo przed planszą końcową, gdy zdanie o Kvorze łączy się z poprzednim).
+- `python3 wstaw.py cta_plan.json glosy.json` układa czasy (`os_cta.json`), `OSJ=os_cta CUJ=cues_cta python3 film.py cues`, `python3 cta.py id…` dokleja scenę do gotowego filmu, `OSJ=os_cta CUJ=cues_cta WD=wav_cta python3 mix.py id…` robi dźwięk.
+- Bez wezwania zostają: głosowania A/B/C, rolki z inną prośbą o komentarz, porównania z konkurencją i rolki sprzedażowe.
