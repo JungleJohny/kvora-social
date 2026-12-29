@@ -73,6 +73,7 @@ Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lekt
 - `re2/styl.js` nadpisuje scenki pokazujące stronę: `board` (lista „Otwarte przetargi”), `scan` (SWZ.pdf z zaznaczonymi cytatami), `end`, `cta`. Panorama miasta w tle końcówki i wezwania jest własnym rysunkiem.
 - Kolor i czcionka w innych scenkach idą z `C` i `F` w `kit.js`. `python3 kraw.py` szuka napisów wychodzących poza kadr.
 - `VD=v2 python3 film.py film id…` zapisuje obraz do `v2/`.
+- Decyzja z 29.12.2026: grafik, karuzel i PDF-ów zaplanowanych w starym wyglądzie strony nie przerabiamy. Każda nowa grafika, karuzela i rolka powstaje już w nowym wyglądzie.
 
 ## Okładki rolek (od 29.12.2026)
 
