@@ -65,7 +65,14 @@ Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lekt
 
 ## Wezwanie „napisz kvora” (przygotowane 29.12.2026)
 
-- Scenka `cta` w `re2/sc3.js`: plansza „Bezpłatny dostęp do wyszukiwarki przetargów”, pole komentarza, odpowiedź Kvory. Tekst lektora: `teksty/lektor-napisz-kvora.txt`.
+- Scenka `cta` w `re2/styl.js`: plansza „Bezpłatny dostęp do wyszukiwarki przetargów”, pole komentarza, odpowiedź Kvory. Tekst lektora: `teksty/lektor-napisz-kvora.txt`.
 - `re2/cta_plan.json`: rolka → wariant tekstu `v`, numer sceny `i`, przed którą wchodzi wezwanie (tuż przed zdaniem o Kvorze albo przed planszą końcową, gdy zdanie o Kvorze łączy się z poprzednim).
 - `python3 wstaw.py cta_plan.json glosy.json` układa czasy (`os_cta.json`), `OSJ=os_cta CUJ=cues_cta python3 film.py cues`, `python3 cta.py id…` dokleja scenę do gotowego filmu, `OSJ=os_cta CUJ=cues_cta WD=wav_cta python3 mix.py id…` robi dźwięk.
 - Bez wezwania zostają: głosowania A/B/C, rolki z inną prośbą o komentarz, porównania z konkurencją i rolki sprzedażowe.
+
+## Wygląd nowej strony (od 29.12.2026)
+
+- Kolory: fiolet `#5734B5`, bursztyn `#FFB64E`, tekst `#201934`, tło `#F6F5FB`, ramki `#C7C1D7`. Czcionki: Manrope (nagłówki) i Inter (`re2/font/`, licencja OFL).
+- `re2/styl.js` nadpisuje scenki pokazujące stronę: `board` (lista „Otwarte przetargi”), `scan` (SWZ.pdf z zaznaczonymi cytatami), `end`, `cta`. Panorama miasta w tle końcówki i wezwania jest własnym rysunkiem.
+- Kolor i czcionka w innych scenkach idą z `C` i `F` w `kit.js`. `python3 kraw.py` szuka napisów wychodzących poza kadr.
+- `VD=v2 python3 film.py film id…` zapisuje obraz do `v2/`.

@@ -3,7 +3,8 @@ import sys,base64,subprocess,os,json,time,math,glob
 from playwright.sync_api import sync_playwright
 OSJ='os_cta';O={o['id']:o for o in json.load(open(OSJ+'.json'))};OUT='v_cta';os.makedirs(OUT,exist_ok=True)
 NEW='/home/claude/kvora-social/rolki/nowe/'
-h=open('../reels/pc.html').read();h=h[:h.index('<script src=reels.js>')]+''.join(f'<script src={x}></script>' for x in['kit.js','lib.js','sc.js','sc2.js','sc3.js',OSJ+'.js','eng.js'])
+FONTY="""<style>@font-face{font-family:Manrope;src:url(font/manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}@font-face{font-family:Manrope;src:url(font/manrope-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF}@font-face{font-family:Inter;src:url(font/inter-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}@font-face{font-family:Inter;src:url(font/inter-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF}</style>"""
+h=open('../reels/pc.html').read()+'' ;h=h[:h.index('<script src=reels.js>')]+FONTY+''.join(f'<script src={x}></script>' for x in['kit.js','lib.js','sc.js','sc2.js','styl.js',OSJ+'.js','eng.js'])
 pf=f'pc{os.getpid()}.html';open(pf,'w').write(h)
 VF=['-c:v','libx264','-crf','19','-preset','veryfast','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-r','30']
 with sync_playwright() as p:
@@ -16,7 +17,8 @@ with sync_playwright() as p:
     for i in sys.argv[1:]:
         if os.path.exists(f'{OUT}/{i}.mp4'):continue
         t0=time.time();o=O[i];a,D=o['cta'];m=round(D*30);n0=math.ceil(a*30-1e-6);n=round(o['dur']*30);k=ix[i]
-        src=f'v/{i}.mp4' if os.path.exists(f'v/{i}.mp4') else [x for x in glob.glob(NEW+'*-'+i+'.mp4')][0]
+        src=f'v2/{i}.mp4'
+        assert os.path.exists(src),src
         draw(k,n0,n0+m,f'{OUT}/{i}.c.mp4');nb=n;tail=[]
         if 're' in o:nb=math.ceil(o['re']*30-1e-6);draw(k,nb,n,f'{OUT}/{i}.t.mp4');tail=['-i',f'{OUT}/{i}.t.mp4']
         fc=f"[0:v]split[x][y];[x]trim=end_frame={n0},setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[y]trim=start_frame={n0}:end_frame={nb-m},setpts=PTS-STARTPTS[c];"+("[2:v]setpts=PTS-STARTPTS[d];" if tail else '')
