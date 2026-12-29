@@ -9,7 +9,7 @@ for id_,x in P.items():
         if f:cl.append([f,b0,b1,round(a+t,3)])
         t+=L+x.get('g',.14)
     D=round((t+.12)*30)/30;sh=lambda z:round(z+D,3)
-    o['s'][i:]=[dict(k='cta',p=dict(v=x.get('bg',0),t=x.get('t'),o=x.get('o')),a=a,d=D,q=q)]+[dict(s,a=sh(s['a'])) for s in o['s'][i:]]
+    o['s'][i:]=[dict(k='cta',p=dict(v=x.get('bg',0),s=x.get('s')),a=a,d=D,q=q)]+[dict(s,a=sh(s['a'])) for s in o['s'][i:]]
     o['cap']=[c for c in o['cap'] if c[0]<a]+cap+[[sh(c[0]),sh(c[1]),c[2]] for c in o['cap'] if c[0]>=a]
     o['cl']=[c for c in o['cl'] if c[3]<a]+cl+[[c[0],c[1],c[2],sh(c[3])] for c in o['cl'] if c[3]>=a]
     if x.get('w') and o['s'][-1]['k']=='end':o['s'][-1]['p']['w']=x['w'];o['re']=o['s'][-1]['a']

@@ -1,5 +1,5 @@
 # dokleja wezwanie do gotowych filmów: rysuje tylko nową scenę, resztę bierze z gotowego pliku. cta.py id…
-import sys,base64,subprocess,os,json,time,math,glob
+import hashlib,sys,base64,subprocess,os,json,time,math,glob
 from playwright.sync_api import sync_playwright
 OSJ='os_cta';O={o['id']:o for o in json.load(open(OSJ+'.json'))};OUT='v_cta';os.makedirs(OUT,exist_ok=True)
 NEW='/home/claude/kvora-social/rolki/nowe/'
@@ -16,16 +16,19 @@ with sync_playwright() as p:
         f.stdin.close();assert f.wait()==0
     for i in sys.argv[1:]:
         if os.path.exists(f'{OUT}/{i}.mp4'):continue
+        while not os.path.exists(f'v2/{i}.mp4'):time.sleep(4)
         t0=time.time();o=O[i];a,D=o['cta'];m=round(D*30);n0=math.ceil(a*30-1e-6);n=round(o['dur']*30);k=ix[i]
         src=f'v2/{i}.mp4'
         assert os.path.exists(src),src
-        draw(k,n0,n0+m,f'{OUT}/{i}.c.mp4');nb=n;tail=[]
+        sc=[s for s in o['s'] if s['k']=='cta'][0];key='w_'+hashlib.md5((json.dumps(sc['q'])+str(sc['p'].get('s'))+str(m)).encode()).hexdigest()[:10];cl_=f'{OUT}/{key}.mp4'
+        if not os.path.exists(cl_):draw(k,n0,n0+m,f'{OUT}/{key}.t.mp4');os.rename(f'{OUT}/{key}.t.mp4',cl_)
+        nb=n;tail=[]
         if 're' in o:nb=math.ceil(o['re']*30-1e-6);draw(k,nb,n,f'{OUT}/{i}.t.mp4');tail=['-i',f'{OUT}/{i}.t.mp4']
         fc=f"[0:v]split[x][y];[x]trim=end_frame={n0},setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[y]trim=start_frame={n0}:end_frame={nb-m},setpts=PTS-STARTPTS[c];"+("[2:v]setpts=PTS-STARTPTS[d];" if tail else '')
         L=['[a]','[b]']+(['[c]'] if nb-m>n0 else [])+(['[d]'] if tail else []);
         if nb-m<=n0:fc=fc.replace(f"[y]trim=start_frame={n0}:end_frame={nb-m},setpts=PTS-STARTPTS[c];","[y]nullsink;")
         fc+=''.join(L)+f"concat=n={len(L)}:v=1:a=0[v]"
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-i',src,'-i',f'{OUT}/{i}.c.mp4']+tail+['-filter_complex',fc,'-map','[v]']+VF+[f'{OUT}/{i}.tmp.mp4'],check=True);os.rename(f'{OUT}/{i}.tmp.mp4',f'{OUT}/{i}.mp4')
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-i',src,'-i',cl_]+tail+['-filter_complex',fc,'-map','[v]']+[('23' if z=='19' else z) for z in VF]+[f'{OUT}/{i}.tmp.mp4'],check=True);os.rename(f'{OUT}/{i}.tmp.mp4',f'{OUT}/{i}.mp4')
         c=int(subprocess.check_output(['ffprobe','-v','error','-count_packets','-select_streams','v','-show_entries','stream=nb_read_packets','-of','csv=p=0',f'{OUT}/{i}.mp4']).decode().strip().strip(','));print(i,'klatek',c,'ma być',n,'OK' if c==n else 'ŹLE',round(time.time()-t0),'s',flush=True)
     b.close()
 os.remove(pf)

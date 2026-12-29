@@ -61,6 +61,12 @@ Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lekt
 - `python3 wstaw.py cta_plan.json glosy.json` układa czasy (`os_cta.json`), `OSJ=os_cta CUJ=cues_cta python3 film.py cues`, `python3 cta.py id…` dokleja scenę do gotowego filmu, `OSJ=os_cta CUJ=cues_cta WD=wav_cta python3 mix.py id…` robi dźwięk.
 - Bez wezwania zostają: głosowania A/B/C, rolki z inną prośbą o komentarz, porównania z konkurencją i rolki sprzedażowe.
 
+### Jak dodać wezwanie do nowej rolki (nagranie jest od 29.12.2026)
+- Głos: `sty/n8.mp3` (Patryk), zdania z czasami w `re2/glosy_u.json`. Wariant 1 kończy się „odezwiemy się do Ciebie”, bo ten sam film idzie na Instagram, TikTok i YouTube, a YouTube nie ma wiadomości prywatnych.
+- Kolejność: film bazowy `VD=v2 python3 film.py film ID`, wpis w `cta_plan.json`, `wstaw.py`, `mix.py` z `OSJ=os_cta CUJ=cues_cta WD=wav_cta`, `cta.py ID`. Całość opisuje `re2/robota.sh`.
+- Kalendarz: rolka z wezwaniem to DWA posty o tej samej godzinie. Pierwszy: Instagram, TikTok, YouTube, film `rolki/2027/ID.mp4`, w opisie „napisz w komentarzu KVORA”. Drugi: Facebook, film `rolki/2027/fb/ID.mp4` bez wezwania (składa go `skladaj_fb.sh`), opis bez prośby o słowo w komentarzu. Powód: Facebook obniża zasięg postów, które proszą o komentarz (about.fb.com, „engagement bait”).
+- Rolka bez wezwania to jeden post na cztery sieci.
+
 ## Wygląd nowej strony (od 29.12.2026)
 
 - Kolory: fiolet `#5734B5`, bursztyn `#FFB64E`, tekst `#201934`, tło `#F6F5FB`, ramki `#C7C1D7`. Czcionki: Manrope (nagłówki) i Inter (`re2/font/`, licencja OFL).
