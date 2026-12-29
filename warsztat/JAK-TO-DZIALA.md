@@ -73,3 +73,13 @@ Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lekt
 - `re2/styl.js` nadpisuje scenki pokazujące stronę: `board` (lista „Otwarte przetargi”), `scan` (SWZ.pdf z zaznaczonymi cytatami), `end`, `cta`. Panorama miasta w tle końcówki i wezwania jest własnym rysunkiem.
 - Kolor i czcionka w innych scenkach idą z `C` i `F` w `kit.js`. `python3 kraw.py` szuka napisów wychodzących poza kadr.
 - `VD=v2 python3 film.py film id…` zapisuje obraz do `v2/`.
+
+## Okładki rolek (od 29.12.2026)
+
+- Każda rolka ma własną okładkę: `okladki/ID.jpg`, 1080x1920. Duży tekst (2–5 słów, pytanie, liczba albo zaskoczenie), postać z miną i jeden przedmiot na jaskrawym tle.
+- Okładka zapowiada to, co naprawdę jest w rolce. Bez obietnic wygranej i bez liczb, których nie ma w filmie.
+- Nowa okładka: dopisz linię w `re2/okl_a.js` (lista `SP`): `[id, tło, mina, kto, strona postaci, przedmiot, linie tekstu]`. Tło: `p a r t b g n`. Linia z `*` to żółty pasek, z `!` czerwony, z `~` mniejszy tekst. Potem `mkdir -p okl && python3 okl.py all ID`, obejrzyj obraz i skopiuj do `okladki/`.
+- Tekst musi się mieścić w środkowym polu 3:4 (wysokość 240–1680), bo Instagram przycina siatkę profilu. Nic ważnego na samej górze i na dole.
+- Metricool: pole `videoThumbnailUrl` = `https://raw.githubusercontent.com/JungleJohny/kvora-social/main/okladki/ID.jpg`, bez `videoCoverMilliseconds`. Plik musi być już wysłany na GitHuba. Dwa posty tej samej rolki (z wezwaniem i Facebook) dostają tę samą okładkę.
+- Gdzie widać: Instagram, Facebook i LinkedIn od razu. YouTube Shorts po weryfikacji kanału telefonem (youtube.com/verify). TikTok tylko na koncie firmowym podłączonym do Metricoola, na zwykłym zostaje pierwsza klatka.
+- Okładek już opublikowanych rolek nie da się zmienić z Metricoola, tylko ręcznie w aplikacji.
