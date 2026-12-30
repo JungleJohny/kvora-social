@@ -61,7 +61,7 @@ Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lekt
 - `czas.py` sam dobiera pauzy, żeby rolka m.. miała około 25 s, i zamienia liczby w napisach na cyfry (lista `N6`).
 - Opisy, tytuły, kolejność i daty: `teksty/50-rolek/opisy.py` i `plan50.json`. Źródła liczb: `teksty/50-rolek/zrodla.md`.
 - Pierwszy kadr nie może być pusty: w scenach `czat` i `pliki` pierwszy element ma `st:[-1,...]`.
-- W kalendarzu do 15.02 są 3 rolki dziennie.
+- W kalendarzu do 19.02 są 3 rolki dziennie.
 
 ## Wezwanie „napisz kvora” (przygotowane 29.12.2026)
 
@@ -95,7 +95,7 @@ Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lekt
 - Okładek już opublikowanych rolek nie da się zmienić z Metricoola, tylko ręcznie w aplikacji.
 
 ## Kierunek od 30.12.2026 (decyzja Jana)
-- Najwyżej 3 rolki dziennie, na każdej platformie. Kalendarz jest pełny do 15.02.2027.
+- Najwyżej 3 rolki dziennie, na każdej platformie. 
 - Bez porównań z konkurencją i bez jej nazw. Stare porównania są w Metricool jako szkice. Nie włączaj ich.
 - Bez nowych grafik i karuzeli. Nowe rzeczy to rolki.
 - Najwięcej historii: prawdziwych, z co najmniej dwóch źródeł, z lekcją o przetargach na końcu.
@@ -109,3 +109,11 @@ Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lekt
 ### Zużyte historie (nie powtarzać)
 Mars Climate Orbiter, opera w Sydney, jezioro Peigneur, wieżowiec Walkie-Talkie, francuskie pociągi, Citicorp, okna Hancock Tower, szybowiec z Gimli, loty Hoovera, hiszpański okręt, brakujący przecinek, „londyński wieloryb”, akcje J-Com, Vasa, lotnisko w Berlinie, most Choluteca, Hubble, Knight Capital, Pepsi i Harrier, Blockbuster i Netflix, wieża Eiffla, Citibank i Revlon, Excel i Covid, Millennium Bridge, fałszywy alarm na Hawajach, igrzyska w Montrealu, Van Halen, most w Laufenburgu (54 cm).
 Teksty z 30.12.2026 (`teksty/historie-styczen-luty/`): dom na cudzej działce, Taylor & Sons, powódź w Chicago, centy i euro w Amsterdamie, Ariane 5, „Basen Narodowy”, Barclays i Lehman, TransAlta.
+
+### Seria d01–d12 (nagranie z 30.12.2026)
+- Głos: `sty/n9.mp3` (Patryk), zdania z czasami robi `re2/fr_n9.py` → `fr_n9.json`. Napisy mają cyfry, lektor czyta słowa („Kasef” = KSeF).
+- Scenariusze: `re2/spec9.js`. Nowe scenki w `re2/sc3.js`: `dzialka`, `pozew`, `litera`, `zaklad`, `tunel`, `piwnica`, `mecz`, `wiersze`, `zegar`, `kopiuj`, `schody`, postać kobiety `kob`. `hall` z `fl:1` ma flagę bez barw Polski (historie z zagranicy).
+- Całość (obraz, dźwięk, wezwanie): `re2/robota9.sh`. Opisy i terminy: `teksty/historie-styczen-luty/opisy.py`.
+- Wezwanie „napisz kvora” mają d01–d08. Zmiany w prawie i promocja są bez wezwania.
+- Stara rolka o Ariane 5 (s04) jest szkicem, bo zastąpiła ją d05.
+- Kalendarz jest pełny po 3 rolki do 19.02.2027, 20.02 jedna o 13:00.

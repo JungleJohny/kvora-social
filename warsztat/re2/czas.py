@@ -1,9 +1,9 @@
 # układa wypowiedzi: przycina pauzy, liczy czasy scen i napisów
 import json,subprocess,re,numpy as np,librosa,os
-SR=16000;FR={**json.load(open('fr_n4.json')),**json.load(open('fr_n7.json')),**json.load(open('fr_sty.json')),**json.load(open('fr_kr.json')),**json.load(open('fr_n5.json')),**(json.load(open('fr_n6.json')) if os.path.exists('fr_n6.json') else {})}
+SR=16000;FR={**json.load(open('fr_n4.json')),**json.load(open('fr_n7.json')),**json.load(open('fr_n9.json')),**json.load(open('fr_sty.json')),**json.load(open('fr_kr.json')),**json.load(open('fr_n5.json')),**(json.load(open('fr_n6.json')) if os.path.exists('fr_n6.json') else {})}
 for i,j,x in[('k01',5,'1900'),('k01',6,'zł netto. Kvora:'),('k11',2,'Baza w Biznes Polska:'),('k11',3,'1900 zł za rok.')]:FR[i][j][3]=x
 SP=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require("./spec.js")))']))
-SRC={'n1':'../sty/n1.mp3','n2':'../sty/n2.mp3','n3':'../sty/n3.mp3','n5':'../sty/n5.mp3','n6':'../sty/n6.mp3','n4':'../hist/n4.mp3','n7':'../sty/n7.mp3','vo':'../reels/vo/v.mp3','vo1':'../reels/vo1/v.mp3','vo2':'../reels/vo2/v.mp3','v':'../reels/v.mp3'}
+SRC={'n1':'../sty/n1.mp3','n2':'../sty/n2.mp3','n3':'../sty/n3.mp3','n5':'../sty/n5.mp3','n6':'../sty/n6.mp3','n4':'../hist/n4.mp3','n7':'../sty/n7.mp3','n9':'../sty/n9.mp3','vo':'../reels/vo/v.mp3','vo1':'../reels/vo1/v.mp3','vo2':'../reels/vo2/v.mp3','v':'../reels/v.mp3'}
 GP={'n3':.3};Y={};EN={}
 def en(s):
     if s not in EN:

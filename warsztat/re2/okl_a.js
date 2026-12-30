@@ -1,5 +1,17 @@
 // [id, tło, mina, kto (h budowlaniec, u biuro, b niebieski, r czerwony kask, * robot), strona postaci P/L, przedmiot, tekst, etykieta]
 const SP=[
+['d01','b','o','h','P','🏡',['Zbudowali','dom na','!cudzej działce']],
+['d02','r','o','u','L','🏭',['1 litera.','*Po firmie']],
+['d03','n','o','u','P','🐟',['Ryby','w piwnicy.','*Czemu?!']],
+['d04','g','o','b','L','💶',['155 euro?','*15 500!']],
+['d05','n','o','b','P','🚀',['37 sekund.','!I bum']],
+['d06','t','s','h','L','🌧️',['Miał dach.','!I utonął']],
+['d07','g','o','u','P','📊',['Ukryte','wiersze.','*179 umów']],
+['d08','r','o','b','L','📋',['Kopiuj,','wklej.','!−24 mln $']],
+['d09','p','e','h','P','🏛️',['Urząd chce','*za dużo?']],
+['d10','a','o','h','L','🧾',['Mała firma?','*Koniec ulgi']],
+['d11','b','s','h','P','💰',['Płaca','rośnie.','*A umowa?']],
+['d12','p','w','h','L','🎁',['Skrytykuj nas.','*Płacisz 0 zł']],
 ['k03','p','n','h','P','⏳',['20 dni','~czy','*bez limitu?']],
 ['m10','b','o','h','P','🚌',['Zero ofert.','*Kto wygrał?']],
 ['n09','t','s','h','L','📑',['2 ekipy.','1 szef.','!0 czasu']],
