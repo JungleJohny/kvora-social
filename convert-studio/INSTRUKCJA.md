@@ -1,0 +1,28 @@
+# Rolki Convert Studio
+
+Osobny zestaw, niezależny od Kvory. Nie mieszać marek, kolorów ani postaci.
+
+## Pliki
+- `rolki/ID.mp4` gotowe rolki 1080×1920, 14–17 s, bez lektora (napisy, muzyka CC0, efekty). `okladki/ID.jpg` okładki.
+- `warsztat/kit.js` silnik: `H` nagłówek (linia z `*` = pasek z akcentem), `card`, `win`, `phone`, `cur`, `chk`, `crs`, `pop`, `small`, `END`. `r1.js`, `r2.js` scenariusze. Nowe rolki dopisuj w `r3.js`, `r4.js`… (pliki `r<cyfra>*.js` wczytują się same).
+- `warsztat/plan.py` opisy, daty i linki z pierwszej serii.
+
+## Nowa rolka
+1. `pip install --break-system-packages playwright librosa soundfile pyloudnorm scipy opencv-python-headless`; potrzebne też ffmpeg, /usr/bin/google-chrome i Noto Color Emoji.
+2. `reel('id','utwór z freepd',sekunda okładki,[sceny…, END('linia 1','linia 2')])`. Scena: `{d:czas, bg:kolor, dk:1 gdy ciemne tło, f(t){…}}`.
+3. W katalogu `warsztat`: `python3 film.py cues`, `python3 film.py sheet /tmp/p.jpg id` (obejrzyj!), `python3 mix.py id`, `python3 film.py film id`, `python3 film.py cover id`.
+4. `ffmpeg -i v/id.mp4 -i wav/id.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest ../rolki/id.mp4`, okładkę z `okl/` skopiuj do `../okladki/`. Nie wysyłaj na GitHuba katalogów `v`, `wav`, `okl` ani `cues.json`.
+
+## Zasady
+- Marka: turkus #41B7AE, granat #0A0A14, mocne jednolite tła (żółty, koralowy, lila, mięta), Space Grotesk + IBM Plex Sans. Każda rolka ma własny pomysł wizualny: przedmiot albo ekran, który coś robi. Bez ludzików i bez zdjęć stockowych.
+- Klatka zero pokazuje cały nagłówek i ruch. Pierwsze zdanie to konkretna, znajoma sytuacja właściciela małej firmy.
+- 14–17 s, jedna myśl, na końcu jedno zdanie o tym, co robi Convert Studio.
+- Ważne rzeczy między 230 a 1550 px wysokości. Nic pod dolnym paskiem Facebooka.
+- Liczby tylko ze źródłem na ekranie. Dane zmyślone podpisuj „przykład”. Bez obietnic wyników.
+- Convert Studio nie prowadzi klientom social mediów, więc tego nie oferuj. Nie pokazuj systemów klientów zamkniętych (NDA).
+- Opis: krótka historia, bez próśb typu „wpisz słowo w komentarzu”, na końcu jedno prawdziwe pytanie, 3–4 hashtagi. Link do artykułu w pierwszym komentarzu.
+- Każda historia i każdy fakt raz. Wykorzystane: ksef, agent2341, trzysekundy, cennik, halucynacja, kwadrans, formularz, pytaai, koszyk, muzeum, klucze, umowa, pierwszy.
+
+## Punkt odniesienia (30.12.2026)
+- Grafiki na Facebooku: 2–40 wyświetleń. Nie robić nowych.
+- Rolki: „Poniedziałek, 8:00” (chaos w firmie, potem ta sama firma z AI) 33 869 wyświetleń, dwie o CRM 205 i 250. Średni czas oglądania każdej: 3 s. Cel: co najmniej 6 s.
