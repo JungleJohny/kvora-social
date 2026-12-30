@@ -43,7 +43,7 @@ Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lekt
 - Pierwsza klatka: człowiek z konkretnym problemem albo kwota. Coś rusza się od zerowej sekundy.
 - Najmocniejsze zdanie na początku, pauzy wycięte, około 25 s, krótka końcówka przechodząca w początek.
 - Jedna rolka = jedna historia. Lekcja o przetargach dopiero po niej.
-- Opis kończy się pytaniem albo „wyślij to komuś, kto…”.
+- Opis kończy się jednym prawdziwym pytaniem do widza. Bez „wyślij to…”, „oznacz…” i „udostępnij” (decyzja z 30.12.2026).
 - Kvora to „Twój prywatny asystent AI do przetargów”.
 
 ## Zasady prawne
@@ -108,3 +108,11 @@ Teksty z 30.12.2026 (`teksty/historie-styczen-luty/`): dom na cudzej działce, T
 - Wezwanie „napisz kvora” mają d01–d08. Zmiany w prawie i promocja są bez wezwania.
 - Stara rolka o Ariane 5 (s04) jest szkicem, bo zastąpiła ją d05.
 - Kalendarz jest pełny po 3 rolki do 19.02.2027, 20.02 jedna o 13:00.
+
+## Opisy, grafiki i LinkedIn (decyzja Jana z 30.12.2026)
+- Facebook: opis bez linku i bez próśb o wysłanie, oznaczenie albo wpisanie słowa. Zamiast adresu „Link w profilu.”.
+- Instagram: zamiast adresu strony „Link w profilu.”. Gdy opis byłby wspólny z TikTokiem, zrób osobny wpis: jeden Facebook i Instagram, drugi TikTok i YouTube.
+- TikTok: nic nie zmieniaj. Publikowanie z automatu i opisy zostają takie, jakie są.
+- Grafiki na Facebooku i Instagramie: najwyżej jedna w tygodniu.
+- LinkedIn, strona Kvory: najwyżej 2 posty w tygodniu, najpierw zmiany w prawie i prawdziwe wyniki przetargów. Posty na profil Jana są w dokumencie „Audyt social mediów Kvory”, Jan wkleja je sam.
+- Szkiców w Metricool z 30.12.2026 nie włączaj.
