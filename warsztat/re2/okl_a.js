@@ -7,7 +7,7 @@ const SP=[
 ['o3','g','h','b','P','🧹',['Sprzątasz?','*165 otwartych','~przetargów']],
 ['k04','a','h','r','L','💸',['Nie płacę','*za szukanie']],
 ['m11','b','o','r','P','🚜',['Jedna zima.','*738 000 zł']],
-['w3','g','w','b','P','🚧',['Ta sama','ulica?','*+216 000 zł']],
+['promo1','p','o','b','P','🎁',['3 miesiące','*za 0 zł','Gdzie haczyk?']],['w3','g','w','b','P','🚧',['Ta sama','ulica?','*+216 000 zł']],
 ['k05','p','n','h','S','vs',['Oferent','~czy','*Kvora?']],
 ['m02','n','o','h','L','🗑️',['14 ofert.','!8 odrzuconych']],
 ['0201','p','w','r','P','🔮',['Co kupi','Twoja gmina','*w 2027?']],

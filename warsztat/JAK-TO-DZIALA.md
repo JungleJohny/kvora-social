@@ -49,7 +49,7 @@ Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lekt
 ## Zasady prawne
 
 - Plan darmowy: „plan za 0 zł, 3 analizy w miesiącu”, nie samo „za darmo”. Projekty ofert są tylko w płatnych planach.
-- Porównania z innymi: tylko sprawdzone ceny, data sprawdzenia na ekranie i w opisie, zawsze podaj też, co mają lepszego.
+- Porównania z innymi (od 30.12.2026 nie robimy nowych): tylko sprawdzone ceny, data sprawdzenia na ekranie i w opisie, zawsze podaj też, co mają lepszego.
 - W opisie „🎙️ Lektor: głos AI”, na TikToku i Instagramie oznaczenie AI, na TikToku także własnej marki.
 - Dane i historie tylko ze źródeł. Zmyślone przykłady podpisuj „przykład”.
 - Muzyka i dźwięki tylko CC0 (lista w `reels/fin/`).
@@ -84,3 +84,19 @@ Rolki 1080×1920, około 25 s, rysowane w przeglądarce klatka po klatce, z lekt
 - Metricool: pole `videoThumbnailUrl` = `https://raw.githubusercontent.com/JungleJohny/kvora-social/main/okladki/ID.jpg`, bez `videoCoverMilliseconds`. Plik musi być już wysłany na GitHuba. Dwa posty tej samej rolki (z wezwaniem i Facebook) dostają tę samą okładkę.
 - Gdzie widać: Instagram, Facebook i LinkedIn od razu. YouTube Shorts po weryfikacji kanału telefonem (youtube.com/verify). TikTok tylko na koncie firmowym podłączonym do Metricoola, na zwykłym zostaje pierwsza klatka.
 - Okładek już opublikowanych rolek nie da się zmienić z Metricoola, tylko ręcznie w aplikacji.
+
+## Kierunek od 30.12.2026 (decyzja Jana)
+- Najwyżej 3 rolki dziennie, na każdej platformie. Kalendarz jest pełny do 15.02.2027.
+- Bez porównań z konkurencją i bez jej nazw. Stare porównania są w Metricool jako szkice. Nie włączaj ich.
+- Bez nowych grafik i karuzeli. Nowe rzeczy to rolki.
+- Najwięcej historii: prawdziwych, z co najmniej dwóch źródeł, z lekcją o przetargach na końcu.
+- Zmiany w prawie też, ale tylko takie, które naprawdę obowiązują: z aktu albo strony urzędu, z datą.
+- Mocny początek: pierwsze zdanie to najdziwniejszy fakt, z liczbą albo skutkiem. Bez wstępu, daty i nazwy miejsca na początku. Pierwsza klatka od razu pokazuje to samo.
+- Cel: na Instagramie średnio co najmniej 10 sekund oglądania. Rolki poniżej tego zwykle nie przekraczały 300 osób.
+- Promocja: 3 miesiące za 0 zł dla firm, które założą konto do 31.01.2027. Za konstruktywną opinię darmowy dostęp tak długo, jak działa Kvora. Nie pisz „plan Pro”. Po 31.01.2027 nie wspominaj o niej w nowych treściach. Rolka: `rolki/2027/promo1.mp4`.
+- Rolka bez lektora: `mix_m.py` (sama muzyka, głośniej), dane w `os_promo.json`.
+- Po zmianie danych skasuj stary plik z `v2/`, bo `film.py film` pomija gotowe filmy.
+
+### Zużyte historie (nie powtarzać)
+Mars Climate Orbiter, opera w Sydney, jezioro Peigneur, wieżowiec Walkie-Talkie, francuskie pociągi, Citicorp, okna Hancock Tower, szybowiec z Gimli, loty Hoovera, hiszpański okręt, brakujący przecinek, „londyński wieloryb”, akcje J-Com, Vasa, lotnisko w Berlinie, most Choluteca, Hubble, Knight Capital, Pepsi i Harrier, Blockbuster i Netflix, wieża Eiffla, Citibank i Revlon, Excel i Covid, Millennium Bridge, fałszywy alarm na Hawajach, igrzyska w Montrealu, Van Halen, most w Laufenburgu (54 cm).
+Teksty z 30.12.2026 (`teksty/historie-styczen-luty/`): dom na cudzej działce, Taylor & Sons, powódź w Chicago, centy i euro w Amsterdamie, Ariane 5, „Basen Narodowy”, Barclays i Lehman, TransAlta.
