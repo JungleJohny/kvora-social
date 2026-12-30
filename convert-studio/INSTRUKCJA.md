@@ -17,6 +17,7 @@ Osobny zestaw, niezależny od Kvory. Nie mieszać marek, kolorów ani postaci.
 - Jan nagrywa lektora w ElevenLabs (głos Patryk) z jednego pliku txt: rolki oddzielone pustą linią, bez tytułów, liczby słownie, KSeF jako „Kasef”, „AI” zwyczajnie. Około 40 słów na rolkę, każda kończy się „Convert Studio.”. Pierwsza seria: `warsztat/2027-01/`.
 - `align.py` (sherpa-onnx, model whisper-small z GitHuba k2-fsa w `asr/`) zamienia `vo.mp3` i tekst na `seg.json`. `glos.py`: lista `ID`, kotwice scen `PL` (zdanie.ułamek → czas w animacji), pauzy `G`, zamiana słów na cyfry w napisach → `glos.js`, `glos.json`. Potem jak zwykle: `film.py cues`, `sheet`, `mix.py`, `film`.
 - Dla nowej serii podmień `vo.mp3`, plik tekstu, `ID` i `PL`. Rolka bez wpisu w `glos.js` renderuje się bez głosu i napisów (głośniejsza muzyka).
+- Przegląd tygodniowy: nowe rolki zrób i zaplanuj najpierw bez głosu, a Janowi wyślij jeden plik txt z tekstem lektora do nich (około 40 słów na rolkę). Gdy odeśle mp3 w tym czacie, zrób wersje z głosem i napisami i podmień film w zaplanowanych postach (updateScheduledPost, reszta posta bez zmian).
 - Gotowe rolki z głosem: `rolki/ID-glos.mp4`. W opisie posta „🎙️ Lektor: głos AI”.
 
 ## Zasady
