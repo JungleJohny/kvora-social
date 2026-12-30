@@ -111,8 +111,8 @@ Teksty z 30.12.2026 (`teksty/historie-styczen-luty/`): dom na cudzej działce, T
 
 ## Opisy, grafiki i LinkedIn (decyzja Jana z 30.12.2026)
 - Facebook: opis bez linku i bez próśb o wysłanie, oznaczenie albo wpisanie słowa. Zamiast adresu „Link w profilu.”.
-- Instagram: zamiast adresu strony „Link w profilu.”. Gdy opis byłby wspólny z TikTokiem, zrób osobny wpis: jeden Facebook i Instagram, drugi TikTok i YouTube.
-- TikTok: nic nie zmieniaj. Publikowanie z automatu i opisy zostają takie, jakie są.
+- Nowe rolki: „Link w profilu.” zamiast adresu strony na wszystkich czterech sieciach, więc nie trzeba dzielić wpisów z tego powodu.
+- TikTok: automat i wpisy już zaplanowane zostają takie, jakie są.
 - Grafiki na Facebooku i Instagramie: najwyżej jedna w tygodniu.
 - LinkedIn, strona Kvory: najwyżej 2 posty w tygodniu, najpierw zmiany w prawie i prawdziwe wyniki przetargów. Posty na profil Jana są w dokumencie „Audyt social mediów Kvory”, Jan wkleja je sam.
 - Szkiców w Metricool z 30.12.2026 nie włączaj.
