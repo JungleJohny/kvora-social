@@ -43,7 +43,7 @@ END('Projektujemy sklepy, w których','klient dochodzi do końca.')]);
 
 // ───────── 10. Muzeum
 function palace(y,n,lit){const c=n?'#2A3160':'#F6EBD0',d=n?'#1E2450':'#E3D2A8',ro=n?'#3B2A4A':'#B4553F',win=(x,yy,w,h,i)=>{g.fillStyle=lit>rnd(i)?'#FFD877':(n?'#141A3E':'#7FA6B8');g.beginPath();g.roundRect(x,yy,w,h,[w/2,w/2,4,4]);g.fill()};
- g.fillStyle=n?'#16204A':'#8CC48F';g.fillRect(-60,y,W+120,900);g.fillStyle=ro;g.beginPath();g.moveTo(90,y-330);g.lineTo(150,y-420);g.lineTo(930,y-420);g.lineTo(990,y-330);g.fill();g.fillStyle=c;g.fillRect(110,y-330,860,330);g.fillStyle=d;g.fillRect(100,y-340,880,18);g.fillRect(100,y-175,880,10);
+ g.fillStyle=n?'#16204A':'#8CC48F';g.fillRect(-300,y,W+600,1500);g.fillStyle=ro;g.beginPath();g.moveTo(90,y-330);g.lineTo(150,y-420);g.lineTo(930,y-420);g.lineTo(990,y-330);g.fill();g.fillStyle=c;g.fillRect(110,y-330,860,330);g.fillStyle=d;g.fillRect(100,y-340,880,18);g.fillRect(100,y-175,880,10);
  for(let i=0;i<9;i++){if(i==4)continue;win(142+i*92,y-300,48,96,i);win(142+i*92,y-140,48,100,i+20)}
  [[60,1],[900,1]].forEach(([x])=>{g.fillStyle=c;g.fillRect(x,y-460,120,460);g.fillStyle=ro;g.beginPath();g.moveTo(x-14,y-460);g.quadraticCurveTo(x+60,y-500,x+60,y-590);g.quadraticCurveTo(x+60,y-500,x+134,y-460);g.fill();win(x+36,y-410,48,90,x);win(x+36,y-270,48,90,x+1);win(x+36,y-130,48,90,x+2)});
  g.fillStyle=c;g.fillRect(430,y-400,220,400);g.fillStyle=d;g.beginPath();g.moveTo(410,y-400);g.lineTo(540,y-500);g.lineTo(670,y-400);g.fill();for(let i=0;i<4;i++){g.fillStyle=d;g.fillRect(442+i*58,y-390,22,390)}g.fillStyle=n?'#0F1430':'#6B4A35';g.beginPath();g.roundRect(508,y-140,64,140,[32,32,0,0]);g.fill()}

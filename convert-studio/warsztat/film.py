@@ -9,7 +9,7 @@ for fam,k,ws in(('Space Grotesk','space-grotesk',(500,700)),('IBM Plex Sans','ib
     for w in ws:
         for s,u in U.items():css+=f"@font-face{{font-family:'{fam}';font-weight:{w};src:url(data:font/woff2;base64,{b64(f'font/{k}-{s}-{w}-normal.woff2')}) format('woff2');unicode-range:{u}}}"
 h=f"<!doctype html><meta charset=utf-8><style>{css}</style><canvas id=c width=1080 height=1920></canvas><script>window.LOGO='data:image/png;base64,{b64('logo-transparent.png')}'</script>"
-h+=''.join(f'<script>{open(f).read()}</script>' for f in sorted(['kit.js']+[x for x in os.listdir('.') if x[0]=='r' and x[1:2].isdigit() and x.endswith('.js')]))
+h+=''.join(f'<script>{open(f).read()}</script>' for f in sorted(['kit.js']+(['glos.js'] if os.path.exists('glos.js') and not os.environ.get('BEZ') else [])+[x for x in os.listdir('.') if x[0]=='r' and x[1:2].isdigit() and x.endswith('.js')]))
 pf=f'/tmp/cs{os.getpid()}.html';open(pf,'w').write(h);M=sys.argv[1];A=sys.argv[2:]
 READY="""async()=>{await Promise.all(['500 20px "Space Grotesk"','700 20px "Space Grotesk"','400 20px "IBM Plex Sans"','500 20px "IBM Plex Sans"','600 20px "IBM Plex Sans"','500 20px "IBM Plex Mono"'].map(f=>document.fonts.load(f,'AZaząćęłńóśźż0123')));await LG.decode();return build()}"""
 with sync_playwright() as p:

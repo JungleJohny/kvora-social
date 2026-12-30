@@ -13,10 +13,16 @@ Osobny zestaw, niezależny od Kvory. Nie mieszać marek, kolorów ani postaci.
 3. W katalogu `warsztat`: `python3 film.py cues`, `python3 film.py sheet /tmp/p.jpg id` (obejrzyj!), `python3 mix.py id`, `python3 film.py film id`, `python3 film.py cover id`.
 4. `ffmpeg -i v/id.mp4 -i wav/id.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest ../rolki/id.mp4`, okładkę z `okl/` skopiuj do `../okladki/`. Nie wysyłaj na GitHuba katalogów `v`, `wav`, `okl` ani `cues.json`.
 
+## Lektor i napisy (od 30.12.2026)
+- Jan nagrywa lektora w ElevenLabs (głos Patryk) z jednego pliku txt: rolki oddzielone pustą linią, bez tytułów, liczby słownie, KSeF jako „Kasef”, „AI” zwyczajnie. Około 40 słów na rolkę, każda kończy się „Convert Studio.”. Pierwsza seria: `warsztat/2027-01/`.
+- `align.py` (sherpa-onnx, model whisper-small z GitHuba k2-fsa w `asr/`) zamienia `vo.mp3` i tekst na `seg.json`. `glos.py`: lista `ID`, kotwice scen `PL` (zdanie.ułamek → czas w animacji), pauzy `G`, zamiana słów na cyfry w napisach → `glos.js`, `glos.json`. Potem jak zwykle: `film.py cues`, `sheet`, `mix.py`, `film`.
+- Dla nowej serii podmień `vo.mp3`, plik tekstu, `ID` i `PL`. Rolka bez wpisu w `glos.js` renderuje się bez głosu i napisów (głośniejsza muzyka).
+- Gotowe rolki z głosem: `rolki/ID-glos.mp4`. W opisie posta „🎙️ Lektor: głos AI”.
+
 ## Zasady
 - Marka: turkus #41B7AE, granat #0A0A14, mocne jednolite tła (żółty, koralowy, lila, mięta), Space Grotesk + IBM Plex Sans. Każda rolka ma własny pomysł wizualny: przedmiot albo ekran, który coś robi. Bez ludzików i bez zdjęć stockowych.
 - Klatka zero pokazuje cały nagłówek i ruch. Pierwsze zdanie to konkretna, znajoma sytuacja właściciela małej firmy.
-- 14–17 s, jedna myśl, na końcu jedno zdanie o tym, co robi Convert Studio.
+- 18–23 s z lektorem albo 14–17 s bez, jedna myśl, na końcu jedno zdanie o tym, co robi Convert Studio.
 - Ważne rzeczy między 230 a 1550 px wysokości. Nic pod dolnym paskiem Facebooka.
 - Liczby tylko ze źródłem na ekranie. Dane zmyślone podpisuj „przykład”. Bez obietnic wyników.
 - Convert Studio nie prowadzi klientom social mediów, więc tego nie oferuj. Nie pokazuj systemów klientów zamkniętych (NDA).
